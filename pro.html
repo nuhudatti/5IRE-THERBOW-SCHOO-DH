@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5IRE × Therbow School — 60th Anniversary Digital Legacy Proposal</title>
+    <meta name="description" content="Transform Therbow School's 60-year legacy into an immersive digital heritage experience. Comprehensive proposal for digital archiving and interactive legacy platform.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #1E3A5F;
+            --accent-gold: #C9A96E;
+            --success-green: #1A4D2E;
+            --neutral-white: #FFFFFF;
+            --neutral-light: #F8F5F0;
+            --neutral-dark: #2D3748;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-light);
+            color: var(--neutral-dark);
+            line-height: 1.6;
+        }
+        
+        .proposal-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--neutral-white);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Header Section */
+        .proposal-header {
+            background: linear-gradient(135deg, var(--primary-blue), #0F1F38);
+            color: var(--neutral-white);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .proposal-logo {
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            color: var(--accent-gold);
+        }
+        
+        .proposal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 6rem;
+            font-weight: 700;
+        }
+        
+        .proposal-subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 15rem;
+            font-weight: 300;
+        }
+        
+        .recipient-info {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            display: inline-block;
+        }
+        
+        /* Navigation */
+        .proposal-nav {
+            background: var(--neutral-white);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+        
+        .nav-links a:hover {
+            background: var(--neutral-light);
+            color: var(--primary-blue);
+        }
+        
+        /* Print Button */
+        .print-button {
+            background: var(--accent-gold);
+            color: var(--neutral-dark);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .print-button:hover {
+            background: #e6c135;
+            transform: translateY(-2px);
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 3rem 2rem;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--neutral-dark);
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Cover Letter */
+        .cover-letter {
+            background: var(--neutral-light);
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent-gold);
+        }
+        
+        .letter-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Executive Summary */
+        .executive-summary {
+            background: var(--neutral-light);
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .summary-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .summary-text {
+            font-size: 1.1rem;
+        }
+        
+        .summary-visual {
+            background: var(--primary-blue);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .visual-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .visual-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Objectives */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .objective-card {
+            background: var(--neutral-white);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .objective-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .objective-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        /* Programme Overview */
+        .programme-tabs {
+            overflow-x: auto;
+            padding-left: 250px;
+            padding-right: 50px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--accent-gold);
+            color: var(--primary-blue);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .programme-card {
+            background: var(--neutral-white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 0.5rem;
+        }
+        
+        .programme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .programme-title {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .programme-duration {
+            background: var(--accent-gold);
+            color: var(--neutral-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .modules-list {
+            list-style-type: none;
+            margin-top: 0.5rem;
+        }
+        
+        .modules-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .modules-list li:before {
+            content: "•";
+            color: var(--accent-gold);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: 0.5rem;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 1rem auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            background: var(--primary-blue);
+        }
+        
+        .timeline-item {
+            padding: 1.5rem;
+            position: relative;
+            width: 50%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 3rem;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 3rem;
+        }
+        
+        .timeline-content {
+            background: var(--neutral-white);
+            padding: 0.1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            border: 4px solid var(--primary-blue);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -40px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -40px;
+        }
+        
+        .timeline-phase {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }   
+        
+        .timeline-duration {
+            font-size: 0.9rem;
+            color: var(--neutral-dark);
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Metrics Section */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .metric-card {
+            background: var(--neutral-white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--neutral-dark);
+            opacity: 0.8;
+        }
+        
+        /* Partnership Model */
+        .partnership-model {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .responsibility-card {
+            background: var(--neutral-white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .responsibility-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .responsibility-icon {
+            color: var(--accent-gold);
+        }
+        
+        /* Next Steps */
+        .next-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .step-card {
+            background: var(--neutral-white);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        
+        .step-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .step-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue), #0F1F38);
+            color: var(--neutral-white);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            background: var(--accent-gold);
+            color: var(--neutral-dark);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--neutral-white);
+            border: 2px solid var(--accent-gold);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        .proposal-footer {
+            background: var(--neutral-dark);
+            color: var(--neutral-white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .copyright {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .proposal-container {
+                box-shadow: none;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .proposal-nav {
+                display: none;
+            }
+            
+            .section {
+                padding: 2rem 1rem;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                font-size: 18pt;
+            }
+            
+            .cta-section {
+                page-break-before: always;
+            }
+            
+            .cta-buttons {
+                display: none;
+            }
+            
+            .feature-card:hover, .budget-card:hover {
+                transform: none;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            }
+            
+            /* Ensure background colors print */
+            .proposal-header, .summary-visual, .cta-section {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .summary-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .partnership-model {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+                text-align: left;
+            }
+            
+            .timeline-item:nth-child(odd) {
+                text-align: left;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+                padding-left: 70px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::before {
+                right: auto;
+                left: -40px;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -40px;
+            }
+            
+            .proposal-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .proposal-title {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+            }
+            
+            .nav-links a {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="proposal-container">
+        <!-- Header -->
+        <header class="proposal-header">
+            <div class="header-content">
+                <div class="proposal-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1 class="proposal-title">5IRE × Therbow School</h1>
+                <p class="proposal-subtitle">60th Anniversary Digital Legacy & Heritage Platform Proposal</p>
+                <div class="recipient-info">
+                    <p><strong>Presented by:</strong> Nuhu Muhammad Datti</p> <br>
+                    <p><strong>Date:</strong> November 11, 2025</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="proposal-nav">
+            <div class="nav-links">
+                <a href="#executive">Executive Summary</a>
+                <a href="#programme">Platform Features</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#partnership">Partnership</a>
+                <a href="#next">Next Steps</a>
+            </div>
+            <button class="print-button" id="printButton">
+                <i class="fas fa-print"></i>
+                Print / Save as PDF
+            </button>
+        </nav>
+
+        <!-- Cover Letter -->
+        <section class="section">
+            <div class="cover-letter"> 
+                <div class="letter-header">
+                    <div>
+                        <p><strong>To:</strong> The Management, Therbow School Zaria</p>
+                        <p>No. 74 River Road, G.R.A. Extension, Sabon-Gari, Zaria</p>
+                    </div>
+                    <div>
+                        <p><strong>Date:</strong> November 11, 2025</p>
+                    </div>
+                </div>
+                <div class="letter-content">
+                    <p>Good day, Sir/Madam</p>
+                    <p>This proposal outlines a comprehensive digital legacy platform to commemorate Therbow School's 60th anniversary. The platform will preserve and showcase six decades of educational excellence through an interactive digital experience that includes historical archives, interactive timelines, alumni networking, and educational resources.</p>
+                    <p>The platform is designed to honor Mrs. Theresa M. Bowyer's legacy while creating a lasting digital heritage for future generations. I request a meeting to present this plan and discuss implementation for the 60th anniversary celebrations.</p>
+                    <p style="margin-top: 1.5rem;">Respectfully,<br>
+                    <strong>Nuhu Muhammad Datti</strong><br>
+                    Founder, 5IRE Documentation & Heritage Initiative</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Executive Summary -->
+        <section id="executive" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Executive Summary</h2>
+                <p class="section-subtitle">Preserving 60 Years of Educational Excellence Through Digital Innovation</p>
+            </div>
+            
+            <div class="executive-summary">
+                <div class="summary-content">
+                    <div class="summary-text">
+                        <p>Therbow School will partner with 5IRE to create an immersive digital legacy platform that:</p>
+                        <ul style="margin: 1rem 0 1rem 2rem;">
+                            <li>Digitizes and preserves six decades of school history, photos, and achievements</li>
+                            <li>Creates interactive timelines showcasing key milestones from 1965 to present</li>
+                            <li>Develops educational quizzes and learning modules about Therbow's history</li>
+                            <li>Establishes an alumni networking portal to reconnect generations of Therbow graduates</li>
+                        </ul>
+                        <p><strong>Project aim:</strong> Launch a comprehensive digital heritage platform for the 60th anniversary celebrations, creating a permanent legacy that can be expanded for years to come.</p>
+                    </div>
+                    <div class="summary-visual">
+                        <div class="visual-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3 class="visual-title">60-Year Legacy</h3>
+                        <p>Digital preservation of Therbow's remarkable journey from 1965 to 2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objectives -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Platform Objectives</h2>
+                <p class="section-subtitle">Clear, measurable goals for preserving and showcasing Therbow's legacy</p>
+            </div>
+            
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <i class="fas fa-archive"></i>
+                    </div>
+                    <h3 class="objective-title">Digital Preservation</h3>
+                    <p>Digitize and preserve historical documents, photos, and artifacts from six decades of Therbow's history</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="objective-title">Community Engagement</h3>
+                    <p>Create interactive features that engage current students, alumni, staff, and the wider community</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="objective-title">Educational Resource</h3>
+                    <p>Develop learning modules and quizzes that teach Therbow's history and values to new generations</p>
+                </div>
+                
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3 class="objective-title">Sustainable Legacy</h3>
+                    <p>Establish a platform that can grow and evolve with Therbow School for decades to come</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programme Overview -->
+        <section id="programme" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Platform Features</h2>
+                <p class="section-subtitle">Comprehensive digital experience showcasing Therbow's 60-year journey</p>
+            </div>
+            
+            <div class="programme-tabs">
+                <div class="tab active" data-tab="timeline">Interactive Timeline</div>
+                <div class="tab" data-tab="archive">Digital Archive</div>
+                <div class="tab" data-tab="alumni">Alumni Network</div>
+            </div>
+            
+            <div class="tab-content active" id="timeline-content">
+                <div class="programme-card">
+                    <div class="programme-header">
+                        <h3 class="programme-title">Interactive Historical Timeline</h3>
+                        <div class="programme-duration">Core Feature</div>
+                    </div>
+                    <p>An immersive, scrollable timeline showcasing Therbow's journey from 1965 to 2025 with key milestones, photos, and stories.</p>
+                    
+                    <h4 style="margin: 1.5rem 0 1rem 0; color: var(--primary-blue);">Key Features:</h4>
+                    <ul class="modules-list">
+                        <li>Year-by-year progression from 1965 foundation to present day</li>
+                        <li>Multimedia integration (photos, documents, video testimonials)</li>
+                        <li>Key milestone highlighting (foundation, expansions, achievements)</li>
+                        <li>Founder's story and legacy section</li>
+                        <li>Student and alumni achievement showcases</li>
+                        <li>Responsive design for all devices</li>
+                    </ul>
+                    
+                    <p><strong>Output:</strong> Engaging digital timeline that serves as the centerpiece of the 60th anniversary celebrations</p>
+                    <div class="programme-duration tab" style="display: flex; justify-content: center; margin-top: 10px;" data-tab="archive">NEXT : Digital Archive</div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="archive-content">
+                <div class="programme-card">
+                    <div class="programme-header">
+                        <h3 class="programme-title">Digital Archive & Resource Library</h3>
+                        <div class="programme-duration">Comprehensive Database</div>
+                    </div>
+                    <p>A searchable digital repository of Therbow's historical documents, photographs, publications, and memorabilia.</p>
+                    
+                    <h4 style="margin: 1.5rem 0 1rem 0; color: var(--primary-blue);">Key Features:</h4>
+                    <ul class="modules-list">
+                        <li>Digitized historical documents and photographs</li>
+                        <li>Searchable database with filters by year, category, people</li>
+                        <li>Downloadable resources (historical prospectuses, newsletters)</li>
+                        <li>Oral history recordings and video testimonials</li>
+                        <li>Virtual tour of school facilities through the decades</li>
+                        <li>Secure backup and preservation system</li>
+                    </ul>
+                    
+                    <p><strong>Output:</strong> Permanent digital preservation of Therbow's historical materials</p>
+
+                    <div class="programme-duration tab" style="display: flex; justify-content: center; margin-top: 10px;" data-tab="alumni">NEXT : Alumni Network</div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="alumni-content">
+                <div class="programme-card">
+                    <div class="programme-header">
+                        <h3 class="programme-title">Alumni Networking & Engagement Portal</h3>
+                        <div class="programme-duration">Community Building</div>
+                    </div>
+                    <p>A dedicated space for Therbow alumni to reconnect, share memories, and engage with current school activities.</p>
+                    
+                    <h4 style="margin: 1.5rem 0 1rem 0; color: var(--primary-blue);">Key Features:</h4>
+                    <ul class="modules-list">
+                        <li>Alumni directory with graduation year filters</li>
+                        <li>Memory-sharing platform with photo uploads</li>
+                        <li>Event announcements and reunion planning tools</li>
+                        <li>Mentorship program connecting alumni with current students</li>
+                        <li>Success stories and career highlights showcase</li>
+                        <li>Secure messaging and networking capabilities</li>
+                    </ul>
+                    
+                    <p><strong>Output:</strong> Vibrant online community strengthening the Therbow network worldwide</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementation Timeline -->
+        <section id="timeline" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Project Implementation Timeline</h2>
+                <p class="section-subtitle">12-week structured pathway to launch for 60th anniversary celebrations</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Research & Content Gathering</div>
+                        <div class="timeline-duration">Weeks 1-3</div>
+                        <p>Comprehensive audit of existing materials, interviews with long-serving staff, collection of historical documents and photographs</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Platform Development</div>
+                        <div class="timeline-duration">Weeks 4-8</div>
+                        <p>Design and development of the digital platform, including timeline, archive system, and alumni portal</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Content Integration</div>
+                        <div class="timeline-duration">Weeks 9-10</div>
+                        <p>Digitization of materials, population of the timeline and archive, creation of interactive elements and quizzes</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Testing & Refinement</div>
+                        <div class="timeline-duration">Weeks 11-12</div>
+                        <p>Quality assurance, user testing with select alumni and staff, final adjustments and launch preparation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Success Metrics</h2>
+                <p class="section-subtitle">Measurable outcomes for the digital legacy platform</p>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">500+</div>
+                    <div class="metric-label">Historical Items Digitized</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">60</div>
+                    <div class="metric-label">Years Documented</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">1000+</div>
+                    <div class="metric-label">Alumni Reconnected</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">10+</div>
+                    <div class="metric-label">Interactive Quizzes</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">Mobile Responsive</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partnership Model -->
+        <section id="partnership" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Partnership Model</h2>
+                <p class="section-subtitle">Clear division of responsibilities for successful implementation</p>
+            </div>
+            
+            <div class="partnership-model">
+                <div class="responsibility-card">
+                    <h3 class="responsibility-title">
+                        <i class="fas fa-hand-holding-heart responsibility-icon"></i>
+                        5IRE Responsibilities
+                    </h3>
+                    <ul class="modules-list">
+                        <li>Platform design, development, and hosting</li>
+                        <li>Digital archiving and preservation technology</li>
+                        <li>Interactive timeline and quiz development</li>
+                        <li>Alumni portal setup and initial configuration</li>
+                        <li>Training for Therbow staff on platform management</li>
+                        <li>Technical support and maintenance for 12 months</li>
+                    </ul>
+                </div>
+                
+                <div class="responsibility-card">
+                    <h3 class="responsibility-title">
+                        <i class="fas fa-school responsibility-icon"></i>
+                        Therbow School Responsibilities
+                    </h3>
+                    <ul class="modules-list">
+                        <li>Provide access to historical materials and archives</li>
+                        <li>Coordinate interviews with long-serving staff and alumni</li>
+                        <li>Review and approve content for accuracy</li>
+                        <li>Promote platform to alumni community</li>
+                        <li>Designate staff member for project coordination</li>
+                        <li>Provide school branding guidelines and assets</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section id="next" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Next Steps</h2>
+                <p class="section-subtitle">Simple, actionable pathway to implementation</p>
+            </div>
+            
+            <div class="next-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Presentation & Discussion</h3>
+                    <p>45-minute presentation at Therbow School to review the proposal, discuss specific requirements, and answer questions</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Content Assessment</h3>
+                    <p>Joint assessment of available historical materials and identification of key stories and milestones to feature</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Project Launch</h3>
+                    <p>Sign agreement, begin content gathering, and initiate 12-week development timeline for 60th anniversary launch</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2 class="cta-title">Ready to Preserve Therbow's Legacy?</h2>
+            <p class="cta-subtitle">Join us in creating a digital heritage platform that will honor 60 years of excellence and inspire future generations of Therbow students.</p>
+            
+            <div class="cta-buttons">
+                <button class="cta-button" onclick="alert('Thank you! We will contact you to schedule a presentation at Therbow School.')">
+                    <i class="fas fa-calendar-check"></i>
+                    Schedule Presentation
+                </button>
+                <button class="cta-button secondary" onclick="alert('Excellent! We will send you the detailed project proposal within 24 hours.')">
+                    <i class="fas fa-file-download"></i>
+                    Request Detailed Proposal
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="proposal-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                
+                <div class="footer-info">
+                    <div class="contact-item">
+                        <i class="fas fa-user"></i>
+                        <span>Nuhu Muhammad Datti</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>nuhumuhammaddatti@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+234 808 844 0095</span>
+                    </div>
+                </div>
+                
+                <p>5IRE Documentation & Heritage Initiative • Preserving Educational Legacy</p>
+                
+                <div class="copyright">
+                    <p>© 2025 Digital Legacy Proposal. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+        
+        // Print functionality
+        document.getElementById('printButton').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+</body>
+</html>

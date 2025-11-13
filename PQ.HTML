@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therbow School Zaria - Strategic Partnership Proposal</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --legacy-blue: #1E3A5F;
+            --heritage-gold: #C9A96E;
+            --cream: #F8F5F0;
+            --deep-blue: #0F1F38;
+            --accent: #8B4513;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--legacy-blue), var(--deep-blue));
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10PX 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(201, 169, 110, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(201, 169, 110, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(30, 58, 95, 0.2) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .floating {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            font-size: 2rem;
+            color: rgba(201, 169, 110, 0.3);
+        }
+        
+        .floating:nth-child(2) {
+            top: 15%;
+            right: 10%;
+            font-size: 1.5rem;
+            color: rgba(201, 169, 110, 0.2);
+            animation-delay: 1s;
+        }
+        
+        .floating:nth-child(3) {
+            bottom: 20%;
+            left: 7%;
+            font-size: 1.8rem;
+            color: rgba(201, 169, 110, 0.25);
+            animation-delay: 2s;
+        }
+        
+        .floating:nth-child(4) {
+            bottom: 15%;
+            right: 5%;
+            font-size: 2.2rem;
+            color: rgba(201, 169, 110, 0.3);
+            animation-delay: 3s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--deep-blue);
+            border-radius: 25px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(201, 169, 110, 0.2);
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 35px 60px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(201, 169, 110, 0.3);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--legacy-blue), var(--deep-blue));
+            color: white;
+            padding: 1.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            color: var(--heritage-gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .anniversary-badge {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: var(--heritage-gold);
+            color: var(--legacy-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+        
+        .motto {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .card-body {
+            padding: 1.5rem 2rem;
+        }
+        
+        .description {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--deep-blue);
+        }
+        
+        .highlight {
+            color: var(--legacy-blue);
+            font-weight: 600;
+            background: linear-gradient(transparent 70%, rgba(201, 169, 110, 0.3) 70%);
+            padding: 0 2px;
+        }
+        
+        .qr-section {
+            background: var(--cream);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .qr-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--heritage-gold), var(--legacy-blue));
+        }
+        
+        .qr-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--legacy-blue);
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .qr-subtitle {
+            font-size: 1rem;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+        
+        #qrcode {
+            display: inline-block;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1rem;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+        }
+        
+        .instruction {
+            font-size: 1rem;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .instruction-small {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .contact-info {
+            background: var(--cream);
+            border-radius: 15px;
+            padding: 0.5rem;
+            margin-top: 0.2rem;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+        }
+        
+        .contact-title {
+            font-size: 1.4rem;
+            color: var(--legacy-blue);
+            margin-bottom: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .contact-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--heritage-gold), transparent);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.2rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+            transition: var(--transition);
+        }
+        
+        .contact-item:hover {
+            transform: translateX(5px);
+            border-bottom-color: var(--heritage-gold);
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .contact-icon {
+            color: var(--heritage-gold);
+            margin-right: 1.2rem;
+            font-size: 1.3rem;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .contact-text {
+            color: var(--deep-blue);
+            font-size: 1.05rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-button {
+            background: var(--heritage-gold);
+            color: var(--legacy-blue);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+            background: #e0c070;
+        }
+        
+        .action-button.secondary {
+            background: transparent;
+            color: var(--legacy-blue);
+            border: 2px solid var(--heritage-gold);
+        }
+        
+        .action-button.secondary:hover {
+            background: rgba(201, 169, 110, 0.1);
+        }
+        
+        .footer {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(201, 169, 110, 0.2);
+            color: var(--deep-blue);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 2px solid var(--legacy-blue);
+                margin: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            .action-buttons {
+                display: none;
+            }
+            
+            .floating {
+                display: none;
+            }
+            
+            .card-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .card-body {
+                padding: 2rem 1.5rem;
+            }
+            
+            .qr-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .anniversary-badge {
+                position: relative;
+                top: auto;
+                right: auto;
+                display: inline-block;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .description {
+                font-size: 1.1rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating decorative elements -->
+    <div class="floating">
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+    <div class="floating">
+        <i class="fas fa-book-open"></i>
+    </div>
+    <div class="floating">
+        <i class="fas fa-laptop-code"></i>
+    </div>
+    <div class="floating">
+        <i class="fas fa-award"></i>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="anniversary-badge">
+                    60 Years • 1965-2025
+                </div>
+                <div class="logo">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h1 class="title">Therbow School</h1>
+                <!-- <p class="subtitle">Strategic Partnership Proposal</p>
+                <p class="motto">"Discipline, Diligence, and Devotion — The Eternal Lessons of Mrs. Theresa M. Bowyer"</p> -->
+            </div>
+            
+            <div class="card-body">
+                <!-- <p class="description">
+                    This exclusive proposal presents a strategic partnership between <span class="highlight">Therbow School</span> and <span class="highlight">5IRE Education Movement</span> to implement comprehensive digital literacy programmes, extending your 60-year legacy of excellence into the digital future.
+                </p> -->
+                
+                <div class="qr-section">
+                    <h3 class="qr-title">Digital Access to Full Proposal</h3>
+                    <p class="qr-subtitle">Scan this QR code with your smartphone camera</p>
+                    <div id="qrcode"></div>
+                    <!-- <p class="instruction">Point your camera at the code above</p> -->
+                    <!-- <p class="instruction instruction-small">or tap the link if visible on your device</p> -->
+                </div>
+                
+                <div class="contact-info">
+                    <h3 class="contact-title">Partnership Contact</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-user contact-icon"></i>
+                        <span class="contact-text">Nuhu Muhammad Datti</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope contact-icon"></i>
+                        <span class="contact-text">nuhumuhammaddatti@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone contact-icon"></i>
+                        <span class="contact-text">+234 808 844 0095</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-graduation-cap contact-icon"></i>
+                        <span class="contact-text">Founder, 5IRE Education Movement</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-button" onclick="window.print()">
+                        <i class="fas fa-print"></i>
+                        Print This Page
+                    </button>
+                    <button class="action-button secondary" id="directAccess">
+                        <i class="fas fa-external-link-alt"></i>
+                        Direct Access
+                    </button>
+                </div>
+                
+                <div class="footer">
+                    <p>© 2025 5IRE Education Movement • Preserving Heritage, Building Futures</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate QR Code
+        document.addEventListener('DOMContentLoaded', function() {
+            // Replace with the actual URL of your Therbow proposal page
+            const proposalUrl = 'https://nuhudatti.github.io/5IRE-THERBOW-SCHOOL-60/';
+            
+            new QRCode(document.getElementById('qrcode'), {
+                text: proposalUrl,
+                width: 220,
+                height: 220,
+                colorDark: "#1E3A5F",
+                colorLight: "#FFFFFF",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            
+            // Direct access button
+            document.getElementById('directAccess').addEventListener('click', function() {
+                window.open(proposalUrl, '_blank');
+            });
+        });
+        
+        // Add subtle animation to card on load
+        window.addEventListener('load', function() {
+            document.querySelector('.card').style.opacity = '0';
+            document.querySelector('.card').style.transform = 'translateY(20px)';
+            
+            setTimeout(function() {
+                document.querySelector('.card').style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                document.querySelector('.card').style.opacity = '1';
+                document.querySelector('.card').style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>

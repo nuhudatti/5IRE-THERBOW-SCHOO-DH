@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therbow School - Digital Literacy Partnership Proposal</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --legacy-blue: #1E3A5F;
+            --heritage-gold: #C9A96E;
+            --cream: #F8F5F0;
+            --deep-blue: #0F1F38;
+            --accent: #8B4513;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--deep-blue);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .a4-container {
+            width: 210mm;
+            height: 297mm;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--legacy-blue), var(--deep-blue));
+            color: white;
+            padding: 25px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .anniversary-badge {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: var(--heritage-gold);
+            color: var(--legacy-blue);
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            color: var(--heritage-gold);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .motto {
+            font-style: italic;
+            font-size: 1rem;
+            margin-top: 10px;
+            opacity: 0.8;
+            max-width: 500px;
+        }
+        
+        .content {
+            padding: 25px 30px;
+            height: calc(297mm - 180px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .intro {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .highlight {
+            color: var(--legacy-blue);
+            font-weight: 600;
+        }
+        
+        .columns {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+        
+        .left-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .right-column {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--legacy-blue);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--heritage-gold);
+            font-weight: 600;
+        }
+        
+        .programme-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+        }
+        
+        .programme-title {
+            font-weight: 600;
+            color: var(--legacy-blue);
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .programme-duration {
+            background: var(--heritage-gold);
+            color: var(--legacy-blue);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .programme-description {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        
+        .modules-list {
+            list-style-type: none;
+            font-size: 0.85rem;
+        }
+        
+        .modules-list li {
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .modules-list li:before {
+            content: "•";
+            color: var(--heritage-gold);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: 0.5rem;
+        }
+        
+        .timeline {
+            margin-top: 10px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+        
+        .timeline-phase {
+            font-weight: 600;
+            color: var(--legacy-blue);
+            width: 40%;
+        }
+        
+        .timeline-duration {
+            width: 25%;
+            color: var(--deep-blue);
+            opacity: 0.7;
+        }
+        
+        .timeline-description {
+            width: 35%;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .metric-card {
+            background: var(--cream);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            border-left: 3px solid var(--heritage-gold);
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--legacy-blue);
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--deep-blue);
+            opacity: 0.8;
+        }
+        
+        .qr-section {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+        }
+        
+        .qr-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--legacy-blue);
+            font-weight: 600;
+        }
+        
+        #qrcode {
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .instruction {
+            font-size: 0.8rem;
+            color: var(--deep-blue);
+            margin-bottom: 5px;
+        }
+        
+        .contact-info {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+        }
+        
+        .contact-title {
+            font-size: 1rem;
+            color: var(--legacy-blue);
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .contact-icon {
+            color: var(--heritage-gold);
+            margin-right: 10px;
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .next-steps {
+            margin-top: auto;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .step-card {
+            background: var(--cream);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            border-top: 3px solid var(--heritage-gold);
+        }
+        
+        .step-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--heritage-gold);
+            margin-bottom: 5px;
+        }
+        
+        .step-title {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--legacy-blue);
+            font-weight: 600;
+        }
+        
+        .step-description {
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+        
+        .footer {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(201, 169, 110, 0.3);
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--deep-blue);
+            opacity: 0.7;
+        }
+        
+        .print-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--heritage-gold);
+            color: var(--legacy-blue);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .print-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+            background: #e0c070;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .a4-container {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                height: 100%;
+            }
+            
+            .print-button {
+                display: none;
+            }
+            
+            .header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .a4-container {
+                width: 100%;
+                height: auto;
+            }
+            
+            .columns {
+                flex-direction: column;
+            }
+            
+            .right-column {
+                width: 100%;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="a4-container">
+        <div class="header">
+            <div class="anniversary-badge">
+                60 Years • 1965-2025
+            </div>
+            <div class="logo">
+                <i class="fas fa-handshake"></i>
+            </div>
+            <h1 class="title">Therbow School</h1>
+            <p class="subtitle">Strategic Digital Literacy Partnership Proposal</p>
+            <p class="motto">"Discipline, Diligence, and Devotion — Extending 60 Years of Excellence into the Digital Future"</p>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <p>This proposal presents a strategic partnership between <span class="highlight">Therbow School</span> and <span class="highlight">5IRE Education Movement</span> to implement comprehensive digital literacy programmes, extending your 60-year legacy of excellence into the digital age.</p>
+            </div>
+            
+            <div class="columns">
+                <div class="left-column">
+                    <div class="section">
+                        <h3 class="section-title">Programme Overview</h3>
+                        
+                        <div class="programme-item">
+                            <div class="programme-title">
+                                <span>EverLearn — Foundational Digital Literacy</span>
+                                <span class="programme-duration">8 Weeks</span>
+                            </div>
+                            <p class="programme-description">Comprehensive foundational programme for primary students (Ages 5-13)</p>
+                            <ul class="modules-list">
+                                <li>Mouse & Keyboard Proficiency</li>
+                                <li>Basic OS & File Management</li>
+                                <li>MS Office & Creative Tools</li>
+                                <li>Internet Safety & Responsible Use</li>
+                                <li>Introduction to Block Coding</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="programme-item">
+                            <div class="programme-title">
+                                <span>5IRE Skills — Advanced Digital Creation</span>
+                                <span class="programme-duration">8-12 Weeks</span>
+                            </div>
+                            <p class="programme-description">Project-based advanced programme for secondary students and adults</p>
+                            <ul class="modules-list">
+                                <li>HTML & CSS (Website Building)</li>
+                                <li>JavaScript or Python Fundamentals</li>
+                                <li>Git/GitHub & Version Control</li>
+                                <li>Personal Portfolio Development</li>
+                                <li>Data Analysis & Visualization</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="programme-item">
+                            <div class="programme-title">
+                                <span>Teacher Capacity Building</span>
+                                <span class="programme-duration">2 Days</span>
+                            </div>
+                            <p class="programme-description">Comprehensive training to equip Therbow teachers for sustainable implementation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">Implementation Timeline</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-phase">Preparation & Baseline</div>
+                                <div class="timeline-duration">Week 0</div>
+                                <div class="timeline-description">Agreement, logistics, baseline assessment</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-phase">Foundation Building</div>
+                                <div class="timeline-duration">Weeks 1-2</div>
+                                <div class="timeline-description">Digital basics & environment setup</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-phase">Skill Development</div>
+                                <div class="timeline-duration">Weeks 3-4</div>
+                                <div class="timeline-description">Creative tools & practical labs</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-phase">Project Implementation</div>
+                                <div class="timeline-duration">Weeks 5-6</div>
+                                <div class="timeline-description">Project development & iteration</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-phase">Completion & Evaluation</div>
+                                <div class="timeline-duration">Weeks 7-8</div>
+                                <div class="timeline-description">Final projects, assessment, certificates</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h3 class="section-title">Success Metrics</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-value">≥60%</div>
+                                <div class="metric-label">Skill Improvement</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value">≥90%</div>
+                                <div class="metric-label">Project Completion</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value">≥10 WPM</div>
+                                <div class="metric-label">Typing Speed Gain</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value">≥80%</div>
+                                <div class="metric-label">Teacher Readiness</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="right-column">
+                    <div class="qr-section">
+                        <h3 class="qr-title">Full Proposal Access</h3>
+                        <div id="qrcode"></div>
+                        <p class="instruction">Scan for complete details</p>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h3 class="contact-title">Partnership Contact</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-user contact-icon"></i>
+                            <span>Nuhu Muhammad Datti</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <span>nuhumuhammaddatti@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone contact-icon"></i>
+                            <span>+234 808 844 0095</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-graduation-cap contact-icon"></i>
+                            <span>Founder, 5IRE Education Movement</span>
+                        </div>
+                    </div>
+                    
+                    <div class="next-steps">
+                        <h3 class="section-title">Next Steps</h3>
+                        <div class="steps-grid">
+                            <div class="step-card">
+                                <div class="step-number">1</div>
+                                <div class="step-title">Meeting & Site Visit</div>
+                                <div class="step-description">30-45 minute presentation at Therbow School</div>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">2</div>
+                                <div class="step-title">Sign MOU</div>
+                                <div class="step-description">Formalize partnership with detailed agreement</div>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">3</div>
+                                <div class="step-title">Training & Launch</div>
+                                <div class="step-description">Teacher training and programme launch</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2025 5IRE Education Movement • Building Future-Ready Learners • Preserving Heritage, Building Futures</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="print-button" onclick="window.print()">
+        <i class="fas fa-print"></i>
+        Print This Proposal
+    </button>
+
+    <script>
+        // Generate QR Code
+        document.addEventListener('DOMContentLoaded', function() {
+            // Replace with the actual URL of your Therbow proposal page
+            const proposalUrl = 'https://nuhudatti.github.io/5IRE-Therbow-School/';
+            
+            new QRCode(document.getElementById('qrcode'), {
+                text: proposalUrl,
+                width: 120,
+                height: 120,
+                colorDark: "#1E3A5F",
+                colorLight: "#FFFFFF",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        });
+    </script>
+</body>
+</html>

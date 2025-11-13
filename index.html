@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therbow School Zaria - 60 Years of Excellence | 5IRE Heritage</title>
+    <meta name="description" content="Celebrating 60 years of Therbow School Zaria - Founded 1965 by Mrs. Theresa Modupe Bowyer. A legacy of discipline, diligence and devotion.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'legacy-blue': '#1E3A5F',
+                        'heritage-gold': '#C9A96E',
+                        'cream': '#F8F5F0',
+                        'deep-blue': '#0F1F38',
+                        'accent': '#8B4513',
+                    },
+                    fontFamily: {
+                        'display': ['Cormorant Garamond', 'serif'],
+                        'body': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'fadeIn': 'fadeIn 1s ease-in-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #C9A96E, 0 0 10px #C9A96E, 0 0 15px #C9A96E' },
+                            '100%': { boxShadow: '0 0 10px #C9A96E, 0 0 20px #C9A96E, 0 0 30px #C9A96E' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --primary: #1E3A5F;
+            --secondary: #C9A96E;
+            --accent: #8B4513;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F5F0;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .section {
+            padding: 6rem 0;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.9) 0%, rgba(15, 31, 56, 0.95) 100%), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231E3A5F"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23C9A96E" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #C9A96E;
+            position: absolute;
+            left: 0;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #C9A96E, transparent);
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .image-reveal {
+            clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+            transition: clip-path 1.2s ease;
+        }
+        
+        .image-reveal.revealed {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .timeline-dot, .timeline-line {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                margin-left: 60px;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F8F5F0;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #C9A96E;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B08C47;
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-legacy-blue bg-opacity-95 backdrop-blur-md py-4 transition-all duration-500" id="navbar">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="text-heritage-gold font-display text-2xl font-bold mr-2">Therbow</div>
+                <div class="h-8 w-0.5 bg-heritage-gold mr-2"></div>
+                <div class="text-white text-sm">Since 1965</div>
+            </div>
+            
+            <div class="hidden lg:flex space-x-8">
+                <a href="#hero" class="text-white hover:text-heritage-gold transition-all duration-300 font-medium">Home</a>
+                <a href="#story" class="text-white hover:text-heritage-gold transition-all duration-300 font-medium">Our Story</a>
+                <a href="#timeline" class="text-white hover:text-heritage-gold transition-all duration-300 font-medium">Timeline</a>
+                <a href="#founder" class="text-white hover:text-heritage-gold transition-all duration-300 font-medium">Founder</a>
+                <a href="#legacy" class="text-white hover:text-heritage-gold transition-all duration-300 font-medium">Legacy</a>
+                <a href="#gallery" class="text-white hover:text-heritage-gold transition-all duration-300 font-medium">Gallery</a>
+                <a href="#tribute" class="text-white hover:text-heritage-gold transition-all duration-300 font-medium">Tribute</a>
+            </div>
+            
+            <div class="flex items-center">
+                <div class="hidden md:flex items-center mr-6">
+                    <div class="w-2 h-2 bg-heritage-gold rounded-full mr-2"></div>
+                    <span class="text-white text-sm">60 Years</span>
+                </div>
+                <button class="lg:hidden text-white text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden hero-bg text-white">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden">
+            <!-- Animated floating elements -->
+            <div class="absolute top-1/4 left-1/6 floating">
+                <i class="fas fa-graduation-cap text-heritage-gold opacity-20 text-5xl"></i>
+            </div>
+            <div class="absolute top-1/3 right-1/5 floating" style="animation-delay: 1.5s;">
+                <i class="fas fa-book-open text-heritage-gold opacity-20 text-4xl"></i>
+            </div>
+            <div class="absolute bottom-1/4 left-1/4 floating" style="animation-delay: 2.5s;">
+                <i class="fas fa-award text-heritage-gold opacity-20 text-5xl"></i>
+            </div>
+            <div class="absolute bottom-1/3 right-1/6 floating" style="animation-delay: 3.5s;">
+                <i class="fas fa-hands-helping text-heritage-gold opacity-20 text-4xl"></i>
+            </div>
+            
+            <!-- Particles -->
+            <div id="particles-js" class="absolute top-0 left-0 w-full h-full"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 text-center z-10">
+            <div class="mb-8 fade-in">
+                <div class="inline-block bg-heritage-gold bg-opacity-20 border border-heritage-gold border-opacity-40 px-6 py-2 rounded-full text-heritage-gold text-sm font-medium mb-6">
+                    Celebrating 60 Years of Excellence • 1965 - 2025
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold mb-6 text-shadow fade-in">
+                Therbow School
+            </h1>
+            <div class="w-48 h-1 bg-heritage-gold mx-auto mb-8 fade-in" style="animation-delay: 0.2s"></div>
+            <p class="text-xl md:text-2xl italic max-w-3xl mx-auto mb-10 text-shadow fade-in" style="animation-delay: 0.4s">
+                "Discipline, Diligence, and Devotion — The Eternal Lessons of Mrs. Theresa M. Bowyer"
+            </p>
+            <p class="text-lg max-w-2xl mx-auto mb-12 fade-in" style="animation-delay: 0.6s">
+                Six Decades of Shaping Minds • Six Decades of Building Futures
+            </p>
+            
+            <div class="fade-in" style="animation-delay: 0.8s">
+                <a href="#story" class="inline-flex items-center bg-heritage-gold hover:bg-yellow-700 text-legacy-blue font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                    <span>Explore Our Legacy</span>
+                    <i class="fas fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#story" class="text-white text-2xl">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section id="story" class="section bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <h2 class="text-3xl md:text-4xl font-display font-semibold text-legacy-blue mb-6">
+                            A Legacy of Light
+                        </h2>
+                        <div class="w-24 h-1 bg-heritage-gold mb-8"></div>
+                        <p class="text-lg mb-6">
+                            For sixty remarkable years, Therbow School, Zaria has stood as a beacon of learning, discipline, and moral excellence. From its humble beginnings in a garage on Circular Road in 1965, to its vibrant campus today, the spirit of Mrs. Theresa M. Bowyer lives on — in every child taught, every value upheld, and every dream that found wings.
+                        </p>
+                        <p class="text-lg mb-8">
+                            Therbow's story is not just about education; it's about building character, fostering community, and creating leaders who make a difference. For six decades, we've nurtured minds and hearts with an unwavering commitment to excellence.
+                        </p>
+                        
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <div class="text-3xl font-bold text-legacy-blue counter" data-count="60">0</div>
+                                <div class="text-sm text-gray-600">Years of Excellence</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <div class="text-3xl font-bold text-legacy-blue counter" data-count="10000">0</div>
+                                <div class="text-sm text-gray-600">Lives Impacted</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <div class="text-3xl font-bold text-legacy-blue">100%</div>
+                                <div class="text-sm text-gray-600">Commitment to Quality</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative fade-in image-reveal">
+                        <div class="aspect-w-4 aspect-h-3 bg-gray-200 rounded-lg overflow-hidden shadow-xl">
+                            <div class="w-full h-full bg-gradient-to-br from-legacy-blue to-deep-blue flex items-center justify-center">
+                                <div class="text-center text-white p-8">
+                                    <i class="fas fa-school text-6xl mb-4 opacity-50"></i>
+                                    <p class="text-lg">Historical Image of Therbow School</p>
+                                    <p class="text-sm opacity-70 mt-2" style="padding-bottom: 10px;">From our archives</p>
+                                    <img src="./Screenshot 2025-11-12 222545.png" alt="" style="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-heritage-gold rounded-lg -z-10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-16 bg-legacy-blue bg-opacity-5">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-display font-semibold text-legacy-blue text-center mb-4 fade-in">
+                Six Decades of Impact
+            </h2>
+            <p class="text-lg text-center text-gray-600 max-w-2xl mx-auto mb-16 fade-in">
+                A journey from humble beginnings to becoming an institution of excellence
+            </p>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Timeline line -->
+                <div class="timeline-line"></div>
+                
+                <!-- Timeline items -->
+                <div class="relative mb-16 timeline-item">
+                    <div class="timeline-dot glow"></div>
+                    <div class="timeline-content pl-4 md:pl-0 fade-in">
+                        <div class="bg-white shadow-lg rounded-lg p-6 card-hover">
+                            <div class="text-heritage-gold font-bold text-lg mb-2">1965</div>
+                            <h3 class="text-xl font-display font-semibold mb-3">The Humble Beginning</h3>
+                            <p>Mrs. Theresa Modupe Bowyer founded Therbow School in a garage on Circular Road, Zaria, with just two pupils - twins Taiwo and Kehinde Adesiyan.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative mb-16 timeline-item">
+                    <div class="timeline-dot glow"></div>
+                    <div class="timeline-content pl-4 md:pl-0 fade-in">
+                        <div class="bg-white shadow-lg rounded-lg p-6 card-hover">
+                            <div class="text-heritage-gold font-bold text-lg mb-2">1968-1979</div>
+                            <h3 class="text-xl font-display font-semibold mb-3">Expansion & Growth</h3>
+                            <p>The school moved to Bornu Road and later to Park Road, experiencing significant growth in student population and establishing its reputation for academic excellence.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative mb-16 timeline-item">
+                    <div class="timeline-dot glow"></div>
+                    <div class="timeline-content pl-4 md:pl-0 fade-in">
+                        <div class="bg-white shadow-lg rounded-lg p-6 card-hover">
+                            <div class="text-heritage-gold font-bold text-lg mb-2">1979-1982</div>
+                            <h3 class="text-xl font-display font-semibold mb-3">Permanent Home</h3>
+                            <p>Therbow moved to its permanent site at River Road, G.R.A. Extension, Sabon-Gari, Zaria, establishing the foundation for future growth and development.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative mb-16 timeline-item">
+                    <div class="timeline-dot glow"></div>
+                    <div class="timeline-content pl-4 md:pl-0 fade-in">
+                        <div class="bg-white shadow-lg rounded-lg p-6 card-hover">
+                            <div class="text-heritage-gold font-bold text-lg mb-2">1989</div>
+                            <h3 class="text-xl font-display font-semibold mb-3">Secondary Section Established</h3>
+                            <p>With permission granted, Therbow expanded to include secondary education, beginning with an initial intake of 19 students on February 14, 1989.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative mb-16 timeline-item">
+                    <div class="timeline-dot glow"></div>
+                    <div class="timeline-content pl-4 md:pl-0 fade-in">
+                        <div class="bg-white shadow-lg rounded-lg p-6 card-hover">
+                            <div class="text-heritage-gold font-bold text-lg mb-2">2000s</div>
+                            <h3 class="text-xl font-display font-semibold mb-3">National Recognition</h3>
+                            <p>Therbow's academic excellence gained national recognition, with students consistently performing excellently in national examinations and competitions.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative mb-16 timeline-item">
+                    <div class="timeline-dot glow"></div>
+                    <div class="timeline-content pl-4 md:pl-0 fade-in">
+                        <div class="bg-white shadow-lg rounded-lg p-6 card-hover">
+                            <div class="text-heritage-gold font-bold text-lg mb-2">2017</div>
+                            <h3 class="text-xl font-display font-semibold mb-3">Student Excellence Awards</h3>
+                            <p>Two Therbow students won the Sani Mohammed Sha'aban Foundation awards for excellence in academics, morals, and science, highlighting the school's holistic approach to education.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative mb-16 timeline-item">
+                    <div class="timeline-dot glow"></div>
+                    <div class="timeline-content pl-4 md:pl-0 fade-in">
+                        <div class="bg-white shadow-lg rounded-lg p-6 card-hover">
+                            <div class="text-heritage-gold font-bold text-lg mb-2">2019</div>
+                            <h3 class="text-xl font-display font-semibold mb-3">Corporate Registration</h3>
+                            <p>Therbow School was incorporated as Therbow School Ltd/GTE, formalizing its structure for continued growth and sustainability.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative mb-16 timeline-item">
+                    <div class="timeline-dot glow"></div>
+                    <div class="timeline-content pl-4 md:pl-0 fade-in">
+                        <div class="bg-white shadow-lg rounded-lg p-6 card-hover">
+                            <div class="text-heritage-gold font-bold text-lg mb-2">2025</div>
+                            <h3 class="text-xl font-display font-semibold mb-3">60 Years of Impact</h3>
+                            <p>Therbow celebrates six decades of shaping minds, building character, and contributing to Nigeria's educational landscape, with generations of alumni making impacts worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder's Legacy -->
+    <section id="founder" class="section bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative fade-in image-reveal">
+                        <div class="aspect-w-3 aspect-h-4 bg-gray-200 rounded-lg overflow-hidden shadow-xl">
+                            <div class="w-full h-full bg-gradient-to-br from-heritage-gold to-accent flex items-center justify-center">
+                                <div class="text-center text-white p-8">
+                                    <i class="fas fa-user-graduate text-6xl mb-4 opacity-70"></i>
+                                    <p class="text-lg">Mrs. Theresa Modupe Bowyer</p>
+                                    <p class="text-sm opacity-80 mt-2" style="padding-bottom: 10px;">Founder & Proprietress</p>
+                                    <img src="./img/founder.jpg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -left-4 w-20 h-20 bg-legacy-blue rounded-lg -z-10"></div>
+                    </div>
+                    
+                    <div class="fade-in">
+                        <h2 class="text-3xl md:text-4xl font-display font-semibold text-legacy-blue mb-6">
+                            The Visionary Founder
+                        </h2>
+                        <div class="w-24 h-1 bg-heritage-gold mb-8"></div>
+                        <p class="text-lg mb-6">
+                            Mrs. Theresa Modupe Bowyer, a woman of remarkable vision and determination, founded Therbow School in October 1965 with just two pupils in a family garage. Her insistence on discipline, English proficiency, and community spirit laid the foundation for generations of learners.
+                        </p>
+                        <p class="text-lg mb-6">
+                            Known for her firm yet compassionate approach, Mrs. Bowyer personally ensured that every child received not just education, but character formation. Her famous call to "Stop speaking vernacular!" became a hallmark of the school's commitment to excellence in communication.
+                        </p>
+                        <p class="text-lg mb-8">
+                            Through decades of dedicated service, she built an institution that continues to embody her values of discipline, diligence, and devotion - creating a legacy that transcends generations.
+                        </p>
+                        
+                        <blockquote class="border-l-4 border-heritage-gold pl-6 py-2 my-6 italic text-lg text-gray-700">
+                            "Education is not just about filling minds with facts, but about shaping character and building futures."
+                        </blockquote>
+                        
+                        <div class="mt-8">
+                            <span class="font-display text-legacy-blue text-xl">- Mrs. Theresa Modupe Bowyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy & Impact -->
+    <section id="legacy" class="section bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-semibold text-legacy-blue mb-4 fade-in">
+                    Pillars of Our Legacy
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto fade-in">
+                    Six decades of excellence built on foundational principles that stand the test of time
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover fade-in">
+                    <div class="text-heritage-gold text-4xl mb-4">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Academic Excellence</h3>
+                    <p class="text-gray-600">Consistently producing students who excel in national examinations and pursue higher education at prestigious institutions worldwide.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover fade-in">
+                    <div class="text-heritage-gold text-4xl mb-4">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Character Formation</h3>
+                    <p class="text-gray-600">Instilling values of integrity, discipline, and moral uprightness that guide students throughout their lives.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover fade-in">
+                    <div class="text-heritage-gold text-4xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Community Impact</h3>
+                    <p class="text-gray-600">Creating responsible citizens who contribute positively to their communities and the nation at large.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover fade-in">
+                    <div class="text-heritage-gold text-4xl mb-4">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Holistic Education</h3>
+                    <p class="text-gray-600">Nurturing not just academic prowess but also artistic, athletic, and leadership capabilities in every student.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover fade-in">
+                    <div class="text-heritage-gold text-4xl mb-4">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Inclusive Environment</h3>
+                    <p class="text-gray-600">Welcoming students from diverse backgrounds and creating a nurturing environment where everyone can thrive.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover fade-in">
+                    <div class="text-heritage-gold text-4xl mb-4">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Enduring Values</h3>
+                    <p class="text-gray-600">Maintaining the founding principles of discipline, diligence, and devotion through six decades of change and progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-legacy-blue text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-display font-semibold text-center mb-4 fade-in">
+                Moments Through Time
+            </h2>
+            <p class="text-lg text-center text-gray-300 max-w-2xl mx-auto mb-16 fade-in">
+                A visual journey through six decades of Therbow's legacy
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <div class="gallery-item fade-in">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-700 rounded-lg overflow-hidden shadow-lg relative">
+                        <!-- <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-5xl text-gray-500"></i>
+                        </div> -->
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            
+                            <h3 class="font-display font-semibold">The Early Days</h3>
+                            <!-- <p class="text-sm text-gray-300">1960s-1970s</p> -->
+                            <!-- <img src="./img/1.jpg" alt=""> -->
+                        </div>
+                        <img src="./img/husban and wife.jpg" alt="">
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-700 rounded-lg overflow-hidden shadow-lg relative">
+                        <!-- <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-5xl text-gray-500"></i>
+                        </div> -->
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            
+                            <h3 class="font-display font-semibold">The Early Days</h3>
+                            <!-- <p class="text-sm text-gray-300">1960s-1970s</p> -->
+                            <!-- <img src="./img/1.jpg" alt=""> -->
+                        </div>
+                        <img src="./Screenshot 2025-11-12 224501.png" alt="">
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-700 rounded-lg overflow-hidden shadow-lg relative">
+                        <!-- <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-5xl text-gray-500"></i>
+                        </div> -->
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            
+                            <h3 class="font-display font-semibold">The Early Days</h3>
+                            <!-- <p class="text-sm text-gray-300">1960s-1970s</p> -->
+                            <!-- <img src="./img/1.jpg" alt=""> -->
+                        </div>
+                        <img src="./Screenshot 2025-11-12 222545.png" alt="">
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-700 rounded-lg overflow-hidden shadow-lg relative">
+                        <!-- <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-5xl text-gray-500"></i>
+                        </div> -->
+                        <img src="./img/1.jpg" alt="">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <h3 class="font-display font-semibold">Academic Excellence</h3>
+                            <p class="text-sm text-gray-300">Award Ceremonies</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-700 rounded-lg overflow-hidden shadow-lg relative">
+                        <!-- <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-5xl text-gray-500"></i>
+                        </div> -->
+                        <img src="./Screenshot 2025-11-12 224723.png" alt="">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <h3 class="font-display font-semibold">School Events</h3>
+                            <!-- <p class="text-sm text-gray-300">Cultural & Sports Activities</p> -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-700 rounded-lg overflow-hidden shadow-lg relative">
+                        <!-- <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-5xl text-gray-500"></i>
+                        </div> -->
+                        <img src="./img/452897144_830209539066859_2624493272643298578_n.webp" alt="">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <h3 class="font-display font-semibold">Alumni Success</h3>
+                            <p class="text-sm text-gray-300">Notable Graduates</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-700 rounded-lg overflow-hidden shadow-lg relative">
+                        <!-- <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-5xl text-gray-500"></i>
+                        </div> -->
+                        <img src="./Screenshot 2025-11-12 224610.png" alt="">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <h3 class="font-display font-semibold">Modern Campus</h3>
+                            <p class="text-sm text-gray-300">Current Facilities</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-700 rounded-lg overflow-hidden shadow-lg relative">
+                        <!-- <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-5xl text-gray-500"></i>
+                        </div> -->
+                        <img src="./Screenshot 2025-11-12 224434.png" alt="">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <h3 class="font-display font-semibold">Community Engagement</h3>
+                            <p class="text-sm text-gray-300">Outreach Programs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- <div class="text-center mt-12 fade-in">
+                <button class="bg-heritage-gold hover:bg-yellow-700 text-legacy-blue font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                    View Full Archive
+                </button>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Final Tribute -->
+    <section id="tribute" class="py-20 bg-deep-blue text-white parallax" style="background-image: linear-gradient(rgba(15, 31, 56, 0.9), rgba(15, 31, 56, 0.9)), url('data:image/svg+xml;utf8,');">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-heritage-gold text-6xl mb-6 fade-in">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star mx-4"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                
+                <h2 class="text-3xl md:text-4xl font-display font-semibold mb-8 fade-in">
+                    Sixty Years and Beyond
+                </h2>
+                
+                <p class="text-xl mb-6 fade-in">
+                    Sixty years is more than a number — it's a generation of dreams fulfilled, a thousand stories written in chalk and hope. As Therbow turns 60, we celebrate not just a school, but a legacy that continues to light the path for Nigeria's future.
+                </p>
+                
+                <p class="text-xl mb-10 fade-in">
+                    From a humble garage in 1965 to an institution that has shaped thousands of lives, Therbow's journey embodies the power of vision, dedication, and unwavering commitment to excellence. As we honor our past, we look forward to a future where Therbow continues to be a beacon of quality education and character formation.
+                </p>
+                
+                <div class="mt-12 p-8 bg-legacy-blue bg-opacity-50 rounded-lg border border-heritage-gold border-opacity-30 fade-in">
+                    <p class="text-lg italic mb-4">
+                        "Every brick tells a story. Every classroom holds memories. Every graduate carries forward the Therbow legacy."
+                    </p>
+                    <div class="text-heritage-gold font-display text-xl">
+                        — A 5IRE Heritage Documentation Initiative (2025)
+                    </div>
+                    <div class="text-gray-400 text-sm mt-2">
+                        Preserving the past, inspiring the future.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-legacy-blue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-display font-semibold mb-4">Therbow School</h3>
+                    <p class="text-gray-300 mb-4">Established 1965 • 60 Years of Excellence</p>
+                    <p class="text-gray-300">
+                        No. 74 River Road, G.R.A. Extension,<br>
+                        Sabon-Gari, Zaria, Kaduna State<br>
+                        Nigeria
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#hero" class="text-gray-300 hover:text-heritage-gold transition">Home</a></li>
+                        <li><a href="#story" class="text-gray-300 hover:text-heritage-gold transition">Our Story</a></li>
+                        <li><a href="#timeline" class="text-gray-300 hover:text-heritage-gold transition">Timeline</a></li>
+                        <li><a href="#founder" class="text-gray-300 hover:text-heritage-gold transition">Founder</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-heritage-gold transition">Admissions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-heritage-gold transition">Alumni Network</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-heritage-gold transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-heritage-gold transition">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4 text-xl mb-6">
+                        <a href="#" class="text-gray-300 hover:text-heritage-gold transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-heritage-gold transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-heritage-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-heritage-gold transition"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    
+                    <div class="bg-heritage-gold bg-opacity-20 border border-heritage-gold border-opacity-40 px-4 py-2 rounded text-center">
+                        <div class="text-heritage-gold text-sm font-semibold">60th Anniversary</div>
+                        <div class="text-heritage-gold text-xs">1965 - 2025</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-700 text-center text-sm text-gray-400">
+                <p>&copy; 2025 Therbow School, Zaria. All Rights Reserved.</p>
+                <p class="mt-2">This digital heritage page was created by <span class="text-heritage-gold">5IRE Documentation & Heritage Initiative</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+
+        // Initialize GSAP and ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Set up animations for all elements with animation classes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate elements with .fade-in class
+            gsap.utils.toArray('.fade-in').forEach(el => {
+                gsap.fromTo(el, 
+                    { opacity: 0, y: 30 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 85%",
+                            toggleActions: "play none none none",
+                            invalidateOnRefresh: true
+                        }
+                    }
+                );
+            });
+            
+            // Animate timeline items with staggered effect
+            gsap.utils.toArray('.timeline-item').forEach((item, index) => {
+                gsap.fromTo(item, 
+                    { opacity: 0, x: -50 },
+                    {
+                        opacity: 1,
+                        x: 0,
+                        duration: 0.8,
+                        delay: index * 0.1,
+                        scrollTrigger: {
+                            trigger: item,
+                            start: "top 90%",
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
+            });
+            
+            // Image reveal animation
+            gsap.utils.toArray('.image-reveal').forEach(el => {
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: "top 85%",
+                    onEnter: () => el.classList.add('revealed')
+                });
+            });
+            
+            // Counter animation
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const duration = 2000; // 2 seconds
+                const step = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 85%",
+                    onEnter: () => updateCounter()
+                });
+            });
+            
+            // Header scroll effect
+            const header = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-lg', 'py-3');
+                } else {
+                    header.classList.remove('shadow-lg', 'py-3');
+                }
+            });
+            
+            // Floating animation for elements
+            gsap.utils.toArray('.floating').forEach(el => {
+                gsap.to(el, {
+                    y: 20,
+                    duration: 3,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
